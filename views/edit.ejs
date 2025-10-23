@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tahrirlash</title>
+  <style>
+    /* Umumiy sozlamalar */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Karta konteyner */
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px 35px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.6s ease;
+    }
+
+    /* Sarlavha */
+    .card h1 {
+      text-align: center;
+      color: #333;
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    /* Forma */
+    form.row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Inputlar */
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4e54c8;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+    }
+
+    /* Variant qatori */
+    .variant {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f9f9ff;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+    }
+
+    .variant span {
+      font-weight: bold;
+      color: #333;
+      width: 25px;
+    }
+
+    .variant input[type="radio"] {
+      transform: scale(1.3);
+      accent-color: #4e54c8;
+      cursor: pointer;
+    }
+
+    /* Tugmalar */
+    button {
+      background: #4e54c8;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #3c40a4;
+    }
+
+    /* Orqaga qaytish havolasi */
+    .actions-back {
+      display: inline-block;
+      text-align: center;
+      background: #eee;
+      color: #333;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .actions-back:hover {
+      background: #ddd;
+    }
+
+    /* Animatsiya */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .card {
+        padding: 25px 20px;
+      }
+
+      .variant {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .variant span {
+        width: auto;
+      }
+
+      button,
+      .actions-back {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Mahsulotni tahrirlash</h1>
+
+      <form action="/edit/<%= data[0].id %>" method="POST" class="row">
+        <input type="text" name="savol" value="<%= data[0].savol %>" placeholder="Savolni kiriting" required>
+
+        <div class="variant">
+          <span>A)</span>
+          <input type="text" name="a_variant" value="<%= data[0].a_variant %>" placeholder="A varianti" required>
+          <input type="radio" name="variantijavob" value="A"
+            <%= data[0].variantijavob === "A" ? "checked" : "" %> required>
+        </div>
+
+        <div class="variant">
+          <span>B)</span>
+          <input type="text" name="b_variant" value="<%= data[0].b_variant %>" placeholder="B varianti" required>
+          <input type="radio" name="variantijavob" value="B"
+            <%= data[0].variantijavob === "B" ? "checked" : "" %>>
+        </div>
+
+        <div class="variant">
+          <span>C)</span>
+          <input type="text" name="c_variant" value="<%= data[0].c_variant %>" placeholder="C varianti" required>
+          <input type="radio" name="variantijavob" value="C"
+            <%= data[0].variantijavob === "C" ? "checked" : "" %>>
+        </div>
+
+        <div class="variant">
+          <span>D)</span>
+          <input type="text" name="d_variant" value="<%= data[0].d_variant %>" placeholder="D varianti" required>
+          <input type="radio" name="variantijavob" value="D"
+            <%= data[0].variantijavob === "D" ? "checked" : "" %>>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 10px;">
+          <a href="/" class="actions-back">Bekor qilish</a>
+          <button type="submit">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

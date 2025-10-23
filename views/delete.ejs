@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotni o‘chirish</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <style>
+        /* Umumiy sozlamalar */
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffdddd, #ffe8e8);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Karta konteyneri */
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* O‘chirish sahifasi uchun alohida uslub */
+.delete-card h1 {
+    color: #d63031;
+    margin-bottom: 15px;
+}
+
+.warning-text {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Tugmalar */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn.danger {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn.danger:hover {
+    background-color: #c0392b;
+}
+
+.btn.secondary {
+    background-color: #bdc3c7;
+    color: #2c3e50;
+}
+
+.btn.secondary:hover {
+    background-color: #95a5a6;
+}
+
+    </style>
+    <div class="container">
+        <div class="card delete-card">
+            <h1>Mahsulotni o‘chirish</h1>
+
+            <p class="warning-text">
+                Siz <strong>"<%= data[0].name %>"</strong> mahsulotini o‘chirmoqchisiz.<br>
+                Ushbu amalni qaytarib bo‘lmaydi.
+            </p>
+
+            <form action="/delete/<%= data[0].id %>" method="POST" class="action-buttons">
+                <button type="submit" class="btn danger">Ha, o‘chirish</button>
+                <a href="/product" class="btn secondary">Bekor qilish</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

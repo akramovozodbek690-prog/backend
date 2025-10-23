@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testlar</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="card">
+            <h1>Testlar royxati</h1>
+
+            <ul class="tests">
+                <% data.forEach((test)=> { %>
+                    <li>
+                        <div class="test-content">
+                            <div class="test-header">
+                                <div class="test-id"><%= test.id %></div>
+                                <div class="test-question"><%= test.savol %></div>
+                            </div>
+
+                            <ul class="variants">
+                                <li>A) <%= test.a_variant %></li>
+                                <li>B) <%= test.b_variant %></li>
+                                <li>C) <%= test.c_variant %></li>
+                                <li>D) <%= test.d_variant %></li>
+                            </ul>
+
+                            <div class="correct-answer">
+                                Togri javob: <span><%= test.variantijavob %></span>
+                            </div>
+                        </div>
+
+                        <div class="actions">
+                            <a href="/edit/<%= test.id %>" class="edit">✏️ Tahrirlash</a>
+                            <a href="/delete/<%= test.id %>" class="delete"
+                                onclick="return confirm('Ochirishni tasdiqlaysizmi?')">🗑 Ochirish</a>
+                        </div>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h1>Yangi test qoshish</h1>
+            <form action="/testadd" method="POST" class="form">
+
+                <input type="text" name="savol" placeholder="Savolni kiriting" required>
+
+                <div class="variant">
+                    <span>A)</span>
+                    <input type="text" name="a_variant" placeholder="A varianti" required>
+                    <input type="radio" name="variantijavob" value="A" required>
+                </div>
+
+                <div class="variant">
+                    <span>B)</span>
+                    <input type="text" name="b_variant" placeholder="B varianti" required>
+                    <input type="radio" name="variantijavob" value="B">
+                </div>
+
+                <div class="variant">
+                    <span>C)</span>
+                    <input type="text" name="c_variant" placeholder="C varianti" required>
+                    <input type="radio" name="variantijavob" value="C">
+                </div>
+
+                <div class="variant">
+                    <span>D)</span>
+                    <input type="text" name="d_variant" placeholder="D varianti" required>
+                    <input type="radio" name="variantijavob" value="D">
+                </div>
+
+                <button type="submit">Qoshish</button>
+            </form>
+        </div>
+
+    </div>
+    <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Foydalanuvchilar</title>
+  <style>
+    body {
+      background: #f1f1f1;
+      font-family: "Poppins", sans-serif;
+      padding: 40px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #4e54c8;
+      color: white;
+    }
+    tr:hover { background: #f5f5ff; }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      background: #4e54c8;
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Foydalanuvchilar natijalari</h1>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Ism</th>
+      <th>Telefon</th>
+      <th>To‘g‘ri</th>
+      <th>Noto‘g‘ri</th>
+    </tr>
+    <% if (data.length === 0) { %>
+      <tr><td colspan="5">Hozircha foydalanuvchi yo‘q</td></tr>
+    <% } else { %>
+      <% data.forEach((u) => { %>
+        <tr>
+          <td><%= u.id %></td>
+          <td><%= u.name %></td>
+          <td><%= u.tel %></td>
+          <td><%= u.togri %></td>
+          <td><%= u.notogri %></td>
+        </tr>
+      <% }) %>
+    <% } %>
+  </table>
+
+  <a href="/">⬅️ Asosiy menyuga qaytish</a>
+  
+</body>
+</html>
+
+</body>
+
+</html>
